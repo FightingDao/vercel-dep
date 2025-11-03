@@ -1,0 +1,419 @@
+/* 像素风格贪吃蛇游戏样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 像素风格色彩方案 */
+    --primary-color: #4CAF50;
+    --secondary-color: #2196F3;
+    --danger-color: #F44336;
+    --warning-color: #FF9800;
+    --bg-dark: #1a1a1a;
+    --bg-medium: #2d2d2d;
+    --bg-light: #404040;
+    --text-primary: #ffffff;
+    --text-secondary: #b0b0b0;
+    --pixel-size: 20px;
+    --border-width: 3px;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: var(--text-primary);
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+.game-container {
+    background: var(--bg-dark);
+    border: var(--border-width) solid var(--text-primary);
+    border-radius: 0;
+    box-shadow:
+        0 0 0 var(--border-width) var(--bg-light),
+        0 0 0 calc(var(--border-width) * 2) var(--bg-medium),
+        0 20px 40px rgba(0, 0, 0, 0.8);
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+}
+
+/* 游戏头部 */
+.game-header {
+    background: var(--bg-medium);
+    border-bottom: var(--border-width) solid var(--text-primary);
+    padding: 20px;
+    text-align: center;
+}
+
+.game-title {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8);
+    letter-spacing: 2px;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.score-container,
+.high-score-container,
+.level-container {
+    background: var(--bg-dark);
+    border: var(--border-width) solid var(--text-primary);
+    padding: 10px 15px;
+    text-align: center;
+}
+
+.label {
+    display: block;
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.score,
+.high-score,
+.level {
+    font-size: 16px;
+    color: var(--warning-color);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.8);
+}
+
+/* 游戏主体 */
+.game-main {
+    padding: 20px;
+    background: var(--bg-dark);
+}
+
+.game-board-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+#gameCanvas {
+    border: var(--border-width) solid var(--text-primary);
+    background: #0a0a0a;
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* 游戏覆盖层 */
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    border: var(--border-width) solid var(--text-primary);
+}
+
+.game-overlay.hidden {
+    display: none;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 30px;
+    background: var(--bg-medium);
+    border: var(--border-width) solid var(--text-primary);
+    max-width: 80%;
+}
+
+.overlay-title {
+    font-size: 20px;
+    color: var(--danger-color);
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.8);
+}
+
+.overlay-message {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.overlay-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 像素风格按钮 */
+.pixel-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    padding: 15px 25px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border: var(--border-width) solid var(--text-primary);
+    cursor: pointer;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.1s ease;
+    box-shadow:
+        0 var(--border-width) 0 rgba(0, 0, 0, 0.8),
+        0 0 0 var(--border-width) var(--bg-light);
+}
+
+.pixel-btn:hover {
+    background: #5CBF60;
+    transform: translateY(1px);
+}
+
+.pixel-btn:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 0 0 rgba(0, 0, 0, 0.8),
+        0 0 0 var(--border-width) var(--bg-light);
+}
+
+/* 游戏控制按钮 */
+.game-controls {
+    text-align: center;
+}
+
+.control-buttons {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.control-btn {
+    width: 60px;
+    height: 60px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 20px;
+    background: var(--bg-light);
+    color: var(--text-primary);
+    border: var(--border-width) solid var(--text-primary);
+    cursor: pointer;
+    margin: 5px;
+    transition: all 0.1s ease;
+    box-shadow:
+        0 var(--border-width) 0 rgba(0, 0, 0, 0.8),
+        0 0 0 var(--border-width) var(--bg-medium);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    background: var(--primary-color);
+    transform: translateY(1px);
+}
+
+.control-btn:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 0 0 rgba(0, 0, 0, 0.8),
+        0 0 0 var(--border-width) var(--bg-medium);
+}
+
+.control-row {
+    display: flex;
+    justify-content: center;
+}
+
+.control-hint {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin: 5px 0;
+    line-height: 1.6;
+}
+
+/* 游戏设置 */
+.game-footer {
+    background: var(--bg-medium);
+    border-top: var(--border-width) solid var(--text-primary);
+    padding: 20px;
+}
+
+.game-settings {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 10px;
+}
+
+.setting-label {
+    color: var(--text-secondary);
+}
+
+.pixel-select {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 8px 12px;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    border: var(--border-width) solid var(--text-primary);
+    cursor: pointer;
+    outline: none;
+}
+
+.pixel-checkbox {
+    width: 16px;
+    height: 16px;
+    background: var(--bg-dark);
+    border: var(--border-width) solid var(--text-primary);
+    cursor: pointer;
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.pixel-checkbox:checked {
+    background: var(--primary-color);
+}
+
+.pixel-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    color: white;
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .game-container {
+        max-width: 100%;
+    }
+
+    .game-title {
+        font-size: 18px;
+    }
+
+    .game-stats {
+        gap: 10px;
+    }
+
+    .score-container,
+    .high-score-container,
+    .level-container {
+        padding: 8px 12px;
+    }
+
+    .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 16px;
+    }
+
+    #gameCanvas {
+        width: 320px;
+        height: 320px;
+    }
+
+    .overlay-content {
+        padding: 20px;
+        max-width: 90%;
+    }
+
+    .overlay-title {
+        font-size: 16px;
+    }
+
+    .overlay-message {
+        font-size: 10px;
+    }
+
+    .game-settings {
+        gap: 15px;
+    }
+
+    .setting-item {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 400px) {
+    .game-title {
+        font-size: 16px;
+    }
+
+    .game-stats {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #gameCanvas {
+        width: 280px;
+        height: 280px;
+    }
+
+    .pixel-btn {
+        font-size: 10px;
+        padding: 12px 20px;
+    }
+}
+
+/* 动画效果 */
+@keyframes pixel-blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+@keyframes pixel-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+.pixel-blink {
+    animation: pixel-blink 0.5s infinite;
+}
+
+.pixel-shake {
+    animation: pixel-shake 0.3s;
+}
+
+/* 特殊效果 */
+.power-up-effect {
+    animation: pixel-blink 0.2s infinite;
+}
+
+.game-over-effect {
+    animation: pixel-shake 0.5s;
+}
